@@ -15,13 +15,15 @@ import {
   GraduationCap,
   ExternalLink,
   Sparkles,
-  MapPin,
   Send,
   Layers,
   Coffee
 } from "lucide-react";
 
 import "./App.css";
+
+// BASE URL FOR LOCALHOST AND GITHUB PAGES
+const BASE_URL = import.meta.env.BASE_URL;
 
 // PROJECT DETAILS
 const projects = [
@@ -32,7 +34,7 @@ const projects = [
     description:
       "A full-stack employee management application designed to manage employee information through RESTful services, including creating, retrieving, updating and deleting employee records.",
     stack: ["Java", "Spring Boot", "MySQL", "REST API"],
-    image: "/projects/employee-management.png",
+    image: `${BASE_URL}projects/employee-management.png`,
     github: "https://github.com/salonisawant02",
     accent: "violet"
   },
@@ -43,7 +45,7 @@ const projects = [
     description:
       "A leave management platform designed to streamline employee leave requests, approval workflows, leave balances and role-based access for employees and administrators.",
     stack: ["Python", "FastAPI", "React", "MySQL"],
-    image: "/projects/leave-management.png",
+    image: `${BASE_URL}projects/leave-management.png`,
     github: "https://github.com/salonisawant02",
     accent: "pink"
   },
@@ -55,7 +57,7 @@ const projects = [
     description:
       "A women's health-focused application developed to provide health-related information and tracking features through an interactive web-based experience.",
     stack: ["Python", "Flask", "MySQL", "Chainlit"],
-    image: "/projects/feminova.png",
+    image: `${BASE_URL}projects/feminova.png`,
     github: "https://github.com/salonisawant02",
     accent: "blue"
   }
@@ -203,7 +205,7 @@ function Hero() {
 
           <div className="portrait-wrap">
             <img
-              src="/profile.png"
+              src={`${BASE_URL}profile.png`}
               alt="Saloni Sawant"
             />
           </div>
@@ -634,11 +636,10 @@ function Contact() {
 
       </div>
 
-      {/* DOWNLOAD CV BUTTON AT THE BOTTOM */}
       <div className="contact-resume">
 
         <a
-          href="/resume.pdf"
+          href={`${BASE_URL}resume.pdf`}
           download="SaloniSawant_Resume.pdf"
           className="contact-resume-btn"
         >
